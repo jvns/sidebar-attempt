@@ -136,3 +136,124 @@ a:active  { text-decoration: underline; background-color: #FFD0D0; }
     margin-top: 0.7em;
     margin-bottom: 0.7em;
 }
+
+/* manpage layout */
+
+h1 {
+    grid-area: heading;
+}
+
+.manpage #search {
+    grid-area: search;
+}
+
+#sections {
+    grid-area: sidebar;
+    position: relative;
+}
+
+/* small screen layout */
+
+main.manpage {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading"
+    "search"
+    "sidebar"
+    "content";
+}
+
+#sections h2 {
+    display: none;
+}
+
+ #sections ul {
+    padding-left: 7px;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+#sections li {
+    margin-bottom: 0;
+    margin-right: 0;
+}
+
+#sections a {
+    display: inline;
+    border-left: none;
+}
+
+#sections li:after {
+    content: " | ";
+}
+
+#sections li:last-child a:after {
+    content: "";
+}
+
+@media (min-width: 1100px) {
+    /* big screen layout */
+    main.manpage {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        grid-template-areas: "sidebar heading"
+        "sidebar search"
+        "sidebar content";
+    }
+
+    #sections {
+        background: #e8e8e8;
+    }
+
+    #sections li:after {
+        content: "";
+    }
+ 
+    #sections .toc-wrapper {
+        position: sticky;
+        top: 0;
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+
+    #sections ul {
+        display: block;
+        margin-top: 0;
+        padding-left: 0;
+    }
+
+    #sections h2 {
+        color: #008000;
+        display: block;
+        padding: 0;
+        margin: 10px;
+    }
+
+
+    #sections li {
+        margin: 0;
+        margin-bottom: 5px;
+    }
+
+    #sections a {
+        text-decoration: none;
+        display: block;
+        padding: 1px 10px;
+        color: #1f2829;
+        white-space: normal;
+    }
+
+    #sections a:hover {
+        background-color: #f8f8f8;
+    }
+
+
+    .manpage article {
+        grid-area: content;
+    }
+}
+
+.nav-bar {
+    border-bottom: 1px solid #c9c9c9;
+}
